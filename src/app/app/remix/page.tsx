@@ -25,7 +25,7 @@ export default async function RemixPage({ searchParams }: { searchParams: Promis
   const now = new Date();
   const weekAgo = new Date(now.getTime() - 7 * 86_400_000);
 
-  const [competitors, ads, products, settings, store, week, total, recent, running] = await Promise.all([
+  const [competitors, ads, products, settings, store, week, total, recent, running, lastAttempt] = await Promise.all([
     Competitor.find({ workspaceId: ctx.ws }).select('name').lean(),
     CompetitorAd.find({ workspaceId: ctx.ws, active: true, $or: [{ 'images.0': { $exists: true } }, { videoPreview: { $exists: true } }] })
       .sort({ startedAt: 1 }).limit(200)
@@ -37,8 +37,12 @@ export default async function RemixPage({ searchParams }: { searchParams: Promis
     Creative.countDocuments({ workspaceId: ctx.ws, source: /^cad:/, status: { $in: ['ready', 'approved'] } }),
     Creative.find({ workspaceId: ctx.ws, source: /^cad:/, status: { $in: ['ready', 'approved'] } }).sort({ createdAt: -1 }).limit(8).select('output productTitle source createdAt').lean(),
     Creative.findOne({ workspaceId: ctx.ws, source: /^cad:/, status: 'generating', createdAt: { $gte: new Date(now.getTime() - 15 * 60_000) } }).sort({ createdAt: -1 }).select('source format').lean(),
+    Creative.findOne({ provider: 'openai', status: { $in: ['ready', 'approved', 'failed'] } }).sort({ updatedAt: -1 }).select('status error updatedAt').lean(),
   ]);
 
+  // If the platform's last image job failed for credits in the last 6 hours, say so before anyone clicks.
+  const blocked = lastAttempt?.status === 'failed' && /credits/i.test(lastAttempt.error ?? '') && now.getTime() - new Date(lastAttempt.updatedAt).getTime() < 6 * 3_600_000
+    ? lastAttempt.error : undefined;
   const names = new Map(competitors.map((c) => [String(c._id), c.name]));
   const seen = new Set<string>();
   const toView = (a: (typeof ads)[number]): WinnerView => {
@@ -103,6 +107,7 @@ export default async function RemixPage({ searchParams }: { searchParams: Promis
       initialAdId={wanted}
       resume={running ? { id: String(running._id), format: running.format ?? 'square' } : undefined}
       ready={openaiAvailable()}
+      blocked={blocked}
       editable={canEdit(ctx.role)}
     />
   );

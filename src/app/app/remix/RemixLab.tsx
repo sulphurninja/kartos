@@ -147,7 +147,7 @@ function Typewriter({ text }: { text: string }) {
 
 /* ── The Lab ──────────────────────────────────────────────────── */
 
-export function RemixLab({ winners, products, brand: initialBrand, stats, recent: initialRecent, initialAdId, resume, ready, editable }: {
+export function RemixLab({ winners, products, brand: initialBrand, stats, recent: initialRecent, initialAdId, resume, ready, blocked, editable }: {
   winners: WinnerView[];
   products: ProductView[];
   brand?: string;
@@ -156,6 +156,8 @@ export function RemixLab({ winners, products, brand: initialBrand, stats, recent
   initialAdId?: string;
   resume?: { id: string; format: string };
   ready: boolean;
+  /** Why generation cannot run right now (e.g. the platform's AI credits ran out), from the last failed remix. */
+  blocked?: string;
   editable: boolean;
 }) {
   const router = useRouter();
@@ -189,6 +191,7 @@ export function RemixLab({ winners, products, brand: initialBrand, stats, recent
   const [celebrate, setCelebrate] = useState(false);
   const fileInput = useRef<HTMLInputElement>(null);
   const strip = useRef<HTMLDivElement>(null);
+  const preview = useRef<HTMLElement>(null);
 
   const ad = winners.find((w) => w.id === adId);
   const competitorsList = useMemo(() => [...new Map(winners.map((w) => [w.competitorId, w.competitorName])).entries()], [winners]);
@@ -274,7 +277,8 @@ export function RemixLab({ winners, products, brand: initialBrand, stats, recent
     setElapsed(0);
     setComparing(false);
     setPhase('running');
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    // On narrow screens the preview sits below the steps: bring it into view.
+    preview.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   };
 
   const stageIndex = phase === 'done' ? 4 : Math.max(0, STAGES.findIndex((s) => s.id === (status?.stage ?? 'reading')));
@@ -309,11 +313,14 @@ export function RemixLab({ winners, products, brand: initialBrand, stats, recent
         </div>
       </div>
 
+      {ready && blocked && phase === 'setup' && (
+        <div className="rounded-xl bg-warning-bg px-4 py-3 text-[13px] text-warning-text ring-1 ring-warning/30"><b>Remixes are paused.</b> {blocked} You can still look around and set one up.</div>
+      )}
       {!ready && (
         <div className="rounded-xl bg-warning-bg px-4 py-3 text-[13px] text-warning-text ring-1 ring-warning/30">Image generation is not set up on this server: the platform OpenAI key is missing.</div>
       )}
 
-      <div className="grid gap-6 xl:grid-cols-[minmax(0,1fr)_400px]">
+      <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_340px] xl:grid-cols-[minmax(0,1fr)_400px]">
         {/* ── Left: the three steps ── */}
         <div className={cx('flex min-w-0 flex-col gap-5 transition-opacity', phase === 'running' && 'pointer-events-none opacity-50')}>
           {/* Step 1 */}
@@ -360,12 +367,12 @@ export function RemixLab({ winners, products, brand: initialBrand, stats, recent
               })}
             </div>
             {ad && (
-              <div key={ad.id} className="kx-rise mt-3 grid gap-3 rounded-xl bg-surface-2 p-3.5 ring-1 ring-line sm:grid-cols-[1fr_auto]">
+              <div key={ad.id} className="kx-rise mt-3 grid gap-3 rounded-xl bg-surface-2 p-3.5 ring-1 ring-line xl:grid-cols-[1fr_auto]">
                 <div className="min-w-0">
                   <p className="text-[11px] font-semibold uppercase tracking-wide text-ink-3">Why it wins</p>
                   <p className="mt-1 text-[12.5px] leading-relaxed text-ink-2">{ad.whyItWorks ?? 'Not analysed yet. Long-running ads are usually profitable: brands switch losers off fast.'}</p>
                 </div>
-                <dl className="grid grid-cols-3 gap-3 text-center sm:w-[220px]">
+                <dl className="grid grid-cols-3 gap-3 text-center xl:w-[220px]">
                   <div><dt className="text-[10.5px] text-ink-3">Running</dt><dd className="num text-[16px] font-bold">{ad.days}d</dd></div>
                   <div><dt className="text-[10.5px] text-ink-3">Versions</dt><dd className="num text-[16px] font-bold">{ad.variants}</dd></div>
                   <div><dt className="text-[10.5px] text-ink-3">On</dt><dd className="text-[12px] font-bold leading-6">{ad.platforms.map((p) => PLATFORM[p] ?? p.slice(0, 2)).join(' ') || '—'}</dd></div>
@@ -385,7 +392,7 @@ export function RemixLab({ winners, products, brand: initialBrand, stats, recent
                 </label>
               )}
             </div>
-            <div className="mt-4 grid grid-cols-3 gap-2.5 sm:grid-cols-4 lg:grid-cols-6">
+            <div className="mt-4 grid grid-cols-3 gap-2.5 sm:grid-cols-4 xl:grid-cols-6">
               <div
                 role="button"
                 tabIndex={0}
@@ -453,7 +460,7 @@ export function RemixLab({ winners, products, brand: initialBrand, stats, recent
                 </button>
               ))}
             </div>
-            <div className="mt-4 grid grid-cols-2 gap-2 sm:grid-cols-4">
+            <div className="mt-4 grid grid-cols-2 gap-2 xl:grid-cols-4">
               {FORMATS.map((f) => (
                 <button key={f.id} type="button" onClick={() => setFormat(f.id)} className={cx('flex items-center gap-2.5 rounded-xl p-2.5 ring-1 transition-all', format === f.id ? 'bg-surface-2 ring-2 ring-[var(--lime)]' : 'ring-line hover:bg-surface-2')}>
                   <span className="grid size-10 place-items-center"><span className={cx('rounded-[4px] border-2 transition-colors', f.box, format === f.id ? 'border-[var(--lime)] bg-[var(--lime)]/20' : 'border-ink-3')} /></span>
@@ -497,7 +504,7 @@ export function RemixLab({ winners, products, brand: initialBrand, stats, recent
         </div>
 
         {/* ── Right: live preview ── */}
-        <aside className="xl:sticky xl:top-[calc(var(--topbar-h)+16px)] xl:self-start">
+        <aside ref={preview} className="mx-auto w-full max-w-[400px] scroll-mt-20 lg:sticky lg:top-[calc(var(--topbar-h)+16px)] lg:mx-0 lg:max-w-none lg:self-start">
           <div className="relative rounded-[28px] bg-[#0b1020] p-4 shadow-pop">
             {celebrate && <Confetti />}
             <div className="mb-3 flex items-center justify-between px-1">
