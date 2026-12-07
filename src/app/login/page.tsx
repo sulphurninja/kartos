@@ -1,6 +1,7 @@
 import { redirect } from 'next/navigation';
 import { Logo } from '@/components/brand/Logo';
-import { AgentStory } from '@/components/story/AgentStory';
+import { LoginShowcase } from '@/components/login/LoginShowcase';
+import { PasswordForm } from '@/components/login/PasswordForm';
 import { Marker } from '@/components/story/Hand';
 import { getSession } from '@/lib/session';
 import { safeNext } from '@/lib/auth/oauth';
@@ -34,33 +35,38 @@ export default async function LoginPage({
   const nextQuery = next ? `?next=${encodeURIComponent(safeNext(next))}` : '';
   const message = error ? (ERRORS[error] ?? 'Sign-in failed. Please try again.') : null;
 
+  const passwordLogin = process.env.PASSWORD_LOGIN === '1';
+
   return (
-    <main className="grid min-h-screen lg:grid-cols-[minmax(440px,1fr)_1.15fr]">
-      {/* ── Form ───────────────────────────────────────────── */}
-      <section className="flex flex-col px-6 py-8 sm:px-12">
+    <main className="grid min-h-screen lg:grid-cols-[minmax(460px,1fr)_1.2fr]">
+      {/* ── Sign in ────────────────────────────────────────── */}
+      <section className="relative flex flex-col px-6 py-7 sm:px-12">
         <Logo size={22} />
 
-        <div className="my-auto w-full max-w-[400px] py-16">
-          <h1 className="rise font-display text-[54px] font-extrabold leading-[0.98] tracking-[-0.05em]">
+        <div className="my-auto w-full max-w-[400px] py-6">
+          <span className="rise inline-flex items-center gap-2 rounded-full bg-surface px-3 py-1 text-[12px] font-medium text-ink-2 shadow-card ring-1 ring-line">
+            <span className="size-1.5 rounded-full bg-[var(--hit)] shadow-[0_0_8px_var(--hit-glow)]" />
+            Growth OS for D2C brands
+          </span>
+          <h1 className="rise rise-1 mt-6 font-display text-[46px] font-extrabold leading-[0.98] tracking-[-0.05em]">
             Find them.
             <br />
             Win them.
             <br />
             <Marker delay={500}>Keep them.</Marker>
           </h1>
-          <p className="rise rise-1 mt-6 max-w-[340px] text-[16px] leading-relaxed text-ink-2">
-            Your whole D2C funnel. <span className="font-semibold text-ink">One platform, one agent</span>, and you
-            stay in charge.
+          <p className="rise rise-1 mt-5 max-w-[360px] text-[15px] leading-relaxed text-ink-2">
+            Your whole D2C funnel. <span className="font-semibold text-ink">One platform, one agent</span>, and you stay in charge.
           </p>
 
           {message && (
-            <p role="alert" className="mt-6 flex items-center gap-2 rounded-md bg-danger-bg px-3 py-2.5 text-[13px] text-danger">
+            <p role="alert" className="mt-6 flex items-center gap-2 rounded-lg bg-danger-bg px-3 py-2.5 text-[13px] text-danger ring-1 ring-danger/20">
               <span className="size-1.5 shrink-0 rounded-full bg-danger" />
               {message}
             </p>
           )}
 
-          <div className="rise rise-2 mt-9 flex flex-col gap-2.5">
+          <div className="rise rise-2 mt-7 flex flex-col gap-2.5">
             <a
               href={`/api/auth/google${nextQuery}`}
               className="group flex h-11 items-center gap-3 rounded-lg bg-surface px-4 text-[14px] font-medium shadow-card ring-1 ring-line-strong transition-all duration-200 hover:-translate-y-px hover:shadow-pop"
@@ -77,35 +83,38 @@ export default async function LoginPage({
               Login with Zaptick
               <Arrow />
             </a>
+            <p className="mt-1 text-[12.5px] leading-relaxed text-ink-3">On Zaptick already? Your WhatsApp, email and voice come with you.</p>
           </div>
-          <p className="rise rise-3 mt-4 text-[12.5px] leading-relaxed text-ink-3">
-            On Zaptick already? Your WhatsApp, email and voice come with you.
-          </p>
 
-          {process.env.PASSWORD_LOGIN === '1' && (
-            <form method="post" action="/api/auth/password" className="rise rise-3 mt-7 flex flex-col gap-2.5 border-t border-line pt-6">
-              <p className="text-[12px] font-medium text-ink-3">Or sign in with the email and password you were given</p>
-              <input type="hidden" name="next" value={safeNext(next)} />
-              <input name="email" type="email" required autoComplete="username" placeholder="Email" className="h-11 rounded-lg bg-surface px-3.5 text-[14px] shadow-card ring-1 ring-line-strong outline-none focus:ring-2 focus:ring-[var(--lime)]" />
-              <input name="password" type="password" required autoComplete="current-password" placeholder="Password" className="h-11 rounded-lg bg-surface px-3.5 text-[14px] shadow-card ring-1 ring-line-strong outline-none focus:ring-2 focus:ring-[var(--lime)]" />
-              <button type="submit" className="h-11 rounded-lg bg-surface-2 text-[14px] font-semibold ring-1 ring-line-strong transition-colors hover:bg-surface">Sign in</button>
-            </form>
+          {passwordLogin && (
+            <div className="rise rise-3 mt-7">
+              <div className="mb-5 flex items-center gap-3 text-[11.5px] font-medium uppercase tracking-[0.12em] text-ink-4">
+                <span className="h-px flex-1 bg-line" />or with email<span className="h-px flex-1 bg-line" />
+              </div>
+              <PasswordForm next={safeNext(next)} />
+              <p className="mt-2.5 text-[12px] text-ink-3">Accounts with a password are created by your workspace admin.</p>
+            </div>
           )}
         </div>
 
         <p className="text-[12px] text-ink-4">By continuing you agree to the Terms and the Privacy Policy.</p>
       </section>
 
-      {/* ── Watch your agent work: one shopper, the whole funnel ── */}
-      <section className="panel relative hidden items-center justify-center overflow-hidden border-l border-line px-10 lg:flex">
-        <div aria-hidden className="panel-dots absolute inset-0 opacity-50" />
+      {/* ── What Kartos does ───────────────────────────────── */}
+      <section className="panel relative hidden items-center justify-center overflow-hidden border-l border-line px-12 py-16 lg:flex">
+        <div aria-hidden className="panel-dots absolute inset-0 opacity-40" />
         <div
           aria-hidden
-          className="absolute -right-48 -top-48 size-[620px] rounded-full opacity-[0.18] blur-3xl"
+          className="absolute -right-56 -top-56 size-[680px] rounded-full opacity-[0.16] blur-3xl"
           style={{ background: 'radial-gradient(circle, var(--hit), transparent 62%)' }}
         />
-        <div className="rise relative w-full max-w-[540px]">
-          <AgentStory />
+        <div
+          aria-hidden
+          className="absolute -bottom-64 -left-40 size-[560px] rounded-full opacity-[0.10] blur-3xl"
+          style={{ background: 'radial-gradient(circle, #8b5cf6, transparent 62%)' }}
+        />
+        <div className="rise relative w-full max-w-[560px]">
+          <LoginShowcase />
         </div>
       </section>
     </main>
