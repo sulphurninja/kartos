@@ -18,6 +18,9 @@ const ERRORS: Record<string, string> = {
   google_profile_failed: 'Google sign-in failed. Please try again.',
   zaptick_token_failed: 'Zaptick sign-in failed. Please try again.',
   server_error: 'Something went wrong on our side. Please try again.',
+  bad_password: 'That email and password do not match.',
+  too_many: 'Too many attempts. Wait 15 minutes and try again.',
+  password_off: 'Password sign-in is not turned on.',
 };
 
 export default async function LoginPage({
@@ -78,6 +81,16 @@ export default async function LoginPage({
           <p className="rise rise-3 mt-4 text-[12.5px] leading-relaxed text-ink-3">
             On Zaptick already? Your WhatsApp, email and voice come with you.
           </p>
+
+          {process.env.PASSWORD_LOGIN === '1' && (
+            <form method="post" action="/api/auth/password" className="rise rise-3 mt-7 flex flex-col gap-2.5 border-t border-line pt-6">
+              <p className="text-[12px] font-medium text-ink-3">Or sign in with the email and password you were given</p>
+              <input type="hidden" name="next" value={safeNext(next)} />
+              <input name="email" type="email" required autoComplete="username" placeholder="Email" className="h-11 rounded-lg bg-surface px-3.5 text-[14px] shadow-card ring-1 ring-line-strong outline-none focus:ring-2 focus:ring-[var(--lime)]" />
+              <input name="password" type="password" required autoComplete="current-password" placeholder="Password" className="h-11 rounded-lg bg-surface px-3.5 text-[14px] shadow-card ring-1 ring-line-strong outline-none focus:ring-2 focus:ring-[var(--lime)]" />
+              <button type="submit" className="h-11 rounded-lg bg-surface-2 text-[14px] font-semibold ring-1 ring-line-strong transition-colors hover:bg-surface">Sign in</button>
+            </form>
+          )}
         </div>
 
         <p className="text-[12px] text-ink-4">By continuing you agree to the Terms and the Privacy Policy.</p>

@@ -1,9 +1,10 @@
 import mongoose, { Document, Schema } from 'mongoose';
 
 /**
- * A person who can sign in. Identity comes from Google or from Zaptick (SSO);
- * there are no passwords in Kartos. The same email signing in through either
- * provider resolves to one user.
+ * A person who can sign in. Identity comes from Google or from Zaptick (SSO).
+ * An admin can also give an account a password (scripts/create-login), for a
+ * reviewer without either; password sign-in is off unless PASSWORD_LOGIN=1.
+ * The same email signing in through any route resolves to one user.
  */
 export type AuthProvider = 'google' | 'zaptick';
 
@@ -16,6 +17,8 @@ export interface IUser extends Document {
   role: 'owner' | 'admin' | 'member' | 'viewer';
   /** Present once the user has linked a Zaptick workspace. */
   zaptickUserId?: string;
+  /** scrypt hash; never selected unless asked for. */
+  passwordHash?: string;
   lastLoginAt?: Date;
   createdAt: Date;
   updatedAt: Date;
@@ -34,6 +37,7 @@ const UserSchema = new Schema<IUser>(
     workspaceId: { type: Schema.Types.ObjectId, ref: 'Workspace', required: true, index: true },
     role: { type: String, enum: ['owner', 'admin', 'member', 'viewer'], default: 'owner' },
     zaptickUserId: String,
+    passwordHash: { type: String, select: false },
     lastLoginAt: Date,
   },
   { timestamps: true },
