@@ -199,7 +199,7 @@ Never use the competitor's name, slogans or wording. Never invent offers, prices
       `A polished, scroll-stopping static Meta ad for ${brand}, an Indian D2C brand.`,
       ...roles,
       plan.scene,
-      `On-image text, spelled exactly, crisp and legible: ${textLines}. Brand name shown: "${brand}". No other words, no competitor names, no coupon codes, no fake ratings or certifications.`,
+      `On-image text, spelled exactly, crisp and legible: ${textLines}. Brand name shown: "${brand}", as a clean wordmark of its own: never in the competitor's logo font, colours or style. No other words, no competitor names, no coupon codes, no fake ratings or certifications.`,
       colors.length && mode === 'fresh' ? `Use our brand colours: ${colors.join(', ')}.` : '',
       'Photographic quality, clean modern design, strong focal point, safe margins for Meta placements.',
     ].filter(Boolean).join('\n');
