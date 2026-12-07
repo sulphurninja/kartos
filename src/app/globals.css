@@ -1,0 +1,344 @@
+@import "tailwindcss";
+
+
+/* ──────────────────────────────────────────────────────────────────
+ * Kartos design tokens: Midnight & Lime
+ *
+ * Philosophy: Shopify-admin clarity, fintech-grade boldness. Calm cool
+ * neutrals and deep midnight ink carry the UI; acid lime is the one loud
+ * colour, used only for "the moment": live status, the agent, wins,
+ * highlights. Green stays reserved for success, blue for money and trust.
+ *
+ * Scheme (html[data-mode]): light | dark
+ * [data-preview-theme] renders a light preview of a theme anywhere.
+ * ──────────────────────────────────────────────────────────────── */
+
+:root {
+  --radius-sm: 6px;
+  --radius: 8px;
+  --radius-lg: 12px;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --topbar-h: 54px;
+
+  --success: #16a34a;  --success-bg: #ecfaf0;  --success-text: #15803d;
+  --warning: #f59e0b;  --warning-bg: #fff8eb;  --warning-text: #92400e;
+  --danger:  #e5484d;  --danger-bg:  #fdf1f1;
+
+  --tier-champion: #7c3aed;
+  --tier-loyal: #16a34a;
+  --tier-big: #2f5bea;
+  --tier-new: #14b8a6;
+  --tier-promising: #84cc16;
+  --tier-risk: #f59e0b;
+  --tier-cant-lose: #e5484d;
+  --tier-hibernating: #94a3b8;
+  --tier-lost: #64748b;
+
+  --midnight: #0b1020;
+  --lime: #c6f432;
+}
+
+/* ── Midnight · light (default) ──────────────────────────────── */
+:root,
+[data-preview-theme="midnight"] {
+  --canvas: #f6f7f9;
+  --surface: #ffffff;
+  --surface-2: #f1f3f6;
+  --surface-sunken: #ebeef2;
+  --border: #e3e6eb;
+  --border-strong: #cdd2da;
+  --text: #0b1020;
+  --text-2: #475069;
+  --text-3: #7c8499;
+  --text-4: #aab0bf;
+
+  --brand: #0b1020;
+  --brand-hover: #1f2747;
+  --brand-fg: #ffffff;
+  --brand-subtle: rgba(11, 16, 32, 0.06);
+  /* The lime moment. Slightly deeper on white so it still reads. */
+  --hit: #b8e81e;
+  --hit-glow: rgba(184, 232, 30, 0.45);
+
+  --trust: #2f5bea;
+  --trust-subtle: rgba(47, 91, 234, 0.08);
+  --premium: #7c3aed;
+
+  --grain: rgba(11, 16, 32, 0.05);
+  --shadow-sm: 0 1px 2px rgba(11, 16, 32, 0.05);
+  --shadow-card: 0 1px 0 rgba(11, 16, 32, 0.03), 0 1px 3px rgba(11, 16, 32, 0.05);
+  --shadow-pop: 0 16px 40px -8px rgba(11, 16, 32, 0.18), 0 2px 6px rgba(11, 16, 32, 0.06);
+}
+
+/* ── Midnight · dark ─────────────────────────────────────────── */
+html[data-mode="dark"] {
+  --canvas: #070a14;
+  --surface: #0e1322;
+  --surface-2: #141a2d;
+  --surface-sunken: #0a0e1a;
+  --border: #1e2538;
+  --border-strong: #2a3350;
+  --text: #f2f4f8;
+  --text-2: #a9b1c6;
+  --text-3: #6b7490;
+  --text-4: #475069;
+
+  --brand: #c6f432;
+  --brand-hover: #d7fa6a;
+  --brand-fg: #0b1020;
+  --brand-subtle: rgba(198, 244, 50, 0.12);
+  --hit: #c6f432;
+  --hit-glow: rgba(198, 244, 50, 0.4);
+
+  --trust: #8fa8ff;
+  --trust-subtle: rgba(143, 168, 255, 0.14);
+  --premium: #c4b5fd;
+
+  --success-bg: rgba(74, 222, 128, 0.12);  --success-text: #4ade80;
+  --warning-bg: rgba(251, 191, 36, 0.12);  --warning-text: #fcd34d;
+  --danger-bg: rgba(229, 72, 77, 0.14);
+
+  --grain: rgba(255, 255, 255, 0.04);
+  --shadow-card: 0 1px 0 rgba(0, 0, 0, 0.3);
+  --shadow-sm: 0 1px 0 rgba(0, 0, 0, 0.25);
+  --shadow-pop: 0 20px 48px -8px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(255, 255, 255, 0.04);
+}
+
+
+@theme inline {
+  --color-canvas: var(--canvas);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-sunken: var(--surface-sunken);
+  --color-line: var(--border);
+  --color-line-strong: var(--border-strong);
+  --color-ink: var(--text);
+  --color-ink-2: var(--text-2);
+  --color-ink-3: var(--text-3);
+  --color-ink-4: var(--text-4);
+  --color-brand: var(--brand);
+  --color-brand-hover: var(--brand-hover);
+  --color-brand-fg: var(--brand-fg);
+  --color-brand-subtle: var(--brand-subtle);
+  --color-hit: var(--hit);
+  --color-trust: var(--trust);
+  --color-trust-subtle: var(--trust-subtle);
+  --color-premium: var(--premium);
+  --color-success: var(--success);
+  --color-success-bg: var(--success-bg);
+  --color-success-text: var(--success-text);
+  --color-warning: var(--warning);
+  --color-warning-bg: var(--warning-bg);
+  --color-warning-text: var(--warning-text);
+  --color-danger: var(--danger);
+  --color-danger-bg: var(--danger-bg);
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+  --font-display: var(--font-display-face), var(--font-geist-sans), sans-serif;
+  --font-hand: var(--font-hand-face), cursive;
+  --shadow-card: var(--shadow-card);
+  --shadow-pop: var(--shadow-pop);
+  --shadow-sm: var(--shadow-sm);
+}
+
+html, body { background: var(--canvas); color: var(--text); }
+body {
+  font-family: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  font-size: 14px;
+  line-height: 1.45;
+  -webkit-font-smoothing: antialiased;
+  font-feature-settings: "ss01", "cv11";
+}
+
+::selection { background: var(--brand-subtle); }
+/* Layered so a field that shows focus another way can opt out with a utility. */
+@layer base { :focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; border-radius: 4px; } }
+
+/* ── Signature pieces ────────────────────────────────────────── */
+
+/* Numbers that line up in columns and never jitter when they change. */
+.num { font-variant-numeric: tabular-nums; font-feature-settings: "tnum", "ss01"; }
+
+/* The hit dot, live: a soft expanding ring, like a ping on a radar. */
+/* Layered so a utility like `absolute` on the same element still wins. */
+@layer components { .hit-live { position: relative; } }
+.hit-live::after {
+  content: "";
+  position: absolute; inset: 0;
+  border-radius: 9999px;
+  background: var(--hit);
+  animation: hit-ping 2.4s var(--ease) infinite;
+}
+@keyframes hit-ping {
+  0%   { transform: scale(1);   opacity: 0.55; }
+  70%  { transform: scale(2.8); opacity: 0; }
+  100% { transform: scale(2.8); opacity: 0; }
+}
+
+/* Faint dot grid for brand canvases (login, empty maps). */
+.dot-grid {
+  background-image: radial-gradient(var(--grain) 1px, transparent 1.2px);
+  background-size: 18px 18px;
+}
+
+/* A deep storytelling surface (login panel, hero moments). Stays deep in
+   both schemes: near-black ink in light mode, a lifted sunken tone in dark. */
+:root { --panel-bg: var(--text); --panel-fg: var(--canvas); --panel-win-bg: var(--canvas); --panel-win-fg: var(--text); }
+html[data-mode="dark"] { --panel-bg: var(--surface-sunken); --panel-fg: var(--text); --panel-win-bg: var(--surface-2); --panel-win-fg: var(--text); }
+.panel { background: var(--panel-bg); color: var(--panel-fg); }
+.panel-tint { background: color-mix(in oklab, var(--panel-fg) 6%, transparent); box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--panel-fg) 10%, transparent); }
+.panel-agent { background: color-mix(in oklab, var(--panel-fg) 9%, transparent); box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--hit) 50%, transparent); }
+.panel-win { background: var(--panel-win-bg); color: var(--panel-win-fg); box-shadow: 0 24px 60px -16px var(--hit-glow), inset 0 0 0 1px color-mix(in oklab, var(--hit) 30%, transparent); }
+.panel-dots { background-image: radial-gradient(color-mix(in oklab, var(--panel-fg) 13%, transparent) 1px, transparent 1.2px); background-size: 22px 22px; }
+
+/* ── Agent story (login) ─────────────────────────────────────
+   Each scene remounts, so these one-shot animations replay per scene. */
+.story-scene { animation: story-in 520ms var(--ease) both; }
+@keyframes story-in { from { opacity: 0; transform: translateY(10px); filter: blur(6px); } to { opacity: 1; transform: none; filter: none; } }
+.story-fill { width: 0; animation-name: story-fill; animation-timing-function: linear; animation-fill-mode: forwards; }
+@keyframes story-fill { to { width: 100%; } }
+.story-caret { animation: caret 0.9s steps(1) infinite; }
+@keyframes caret { 50% { opacity: 0; } }
+.story-outcome { animation: outcome-glow 1.4s var(--ease) 1.8s both; }
+@keyframes outcome-glow {
+  0% { box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--hit) 50%, transparent); }
+  40% { box-shadow: inset 0 0 0 1.5px var(--hit), 0 0 36px -6px var(--hit-glow); }
+  100% { box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--hit) 50%, transparent); }
+}
+
+/* Highlighter: always dark ink on the bright hit colour, in every theme. */
+:root { --marker-ink: #0b1020; }
+.marker-wipe { clip-path: inset(0 100% 0 0); animation: marker-wipe 620ms cubic-bezier(0.65, 0, 0.35, 1) both; }
+@keyframes marker-wipe { to { clip-path: inset(0 0 0 0); } }
+
+/* Sticker slaps down, stamp thunks in after the scene has played out. */
+.sticker-in { animation: sticker-in 520ms var(--ease) 900ms both; }
+@keyframes sticker-in { from { opacity: 0; transform: translateY(10px) rotate(-6deg); } to { opacity: 1; transform: rotate(-1.5deg); } }
+.stamp-in { animation: stamp-in 420ms cubic-bezier(0.2, 1.4, 0.4, 1) 2200ms both; }
+@keyframes stamp-in { from { opacity: 0; transform: scale(1.5) rotate(9deg); } to { opacity: 1; transform: scale(1) rotate(2.5deg); } }
+
+/* Hard offset shadow: printed-sticker feel instead of a soft glow. */
+.hard-shadow { box-shadow: 5px 5px 0 0 var(--hit); }
+.hard-shadow-ink { box-shadow: 3px 3px 0 0 color-mix(in oklab, var(--panel-fg) 85%, transparent); }
+
+/* Scene visual vocabulary (.s-*). Delay comes from inline style. */
+.s-pop { animation: s-pop 480ms var(--ease) both; }
+@keyframes s-pop { from { opacity: 0; transform: translateY(6px) scale(0.97); } to { opacity: 1; transform: none; } }
+.s-slide-in { animation: s-slide 560ms var(--ease) both; }
+@keyframes s-slide { from { opacity: 0; transform: translateX(-14px); max-height: 0; } to { opacity: 1; transform: none; max-height: 48px; } }
+.s-dim { animation: s-pop 480ms var(--ease) both, s-dim 600ms var(--ease) 1500ms forwards; }
+@keyframes s-dim { to { opacity: 0.4; filter: saturate(0.4); } }
+.s-win { animation: s-win 700ms var(--ease) 1450ms both; }
+@keyframes s-win { from { box-shadow: 0 0 0 0 transparent; } to { box-shadow: 0 0 0 2px var(--hit), 0 10px 30px -8px var(--hit-glow); } }
+.s-bar { width: 0; animation: s-bar 900ms var(--ease) forwards; }
+@keyframes s-bar { to { width: var(--to); } }
+.s-bar-move { width: var(--from); animation: s-bar-move 1100ms var(--ease) forwards; }
+@keyframes s-bar-move { from { width: var(--from); } to { width: var(--to); } }
+.s-dot { background: color-mix(in oklab, currentColor 10%, transparent); animation: s-dot 500ms var(--ease) forwards; }
+@keyframes s-dot { to { background: var(--hit); box-shadow: 0 0 8px var(--hit-glow); } }
+.s-swap-out { animation: s-out 380ms var(--ease) forwards; }
+@keyframes s-out { to { opacity: 0; transform: translateY(-4px); filter: blur(3px); } }
+.s-swap-in { animation: s-in 480ms var(--ease) both; }
+@keyframes s-in { from { opacity: 0; transform: translateY(5px); filter: blur(3px); } to { opacity: 1; transform: none; filter: none; } }
+.s-typing-show { animation: s-typing 1000ms linear both; }
+@keyframes s-typing { 0% { opacity: 0; } 10%, 85% { opacity: 1; } 100% { opacity: 0; } }
+.s-bounce { animation: s-bounce 0.9s ease-in-out infinite; }
+@keyframes s-bounce { 0%, 60%, 100% { transform: none; } 30% { transform: translateY(-3px); } }
+.s-drain { height: 92%; animation: s-drain 1900ms var(--ease) forwards; }
+@keyframes s-drain { to { height: 12%; } }
+.s-draw { stroke-dasharray: 1; stroke-dashoffset: 1; animation: s-draw 1100ms var(--ease) forwards; }
+@keyframes s-draw { to { stroke-dashoffset: 0; } }
+.s-approve { animation: s-approve 1.6s var(--ease) 2.4s infinite; }
+@keyframes s-approve { 0% { box-shadow: 0 0 0 0 var(--hit-glow); } 70% { box-shadow: 0 0 0 8px transparent; } 100% { box-shadow: 0 0 0 0 transparent; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .s-swap-out, .s-typing-show { display: none; }
+  .s-bar, .s-bar-move { width: var(--to); }
+  .s-drain { height: 12%; }
+  .s-dot { background: var(--hit); }
+  .s-draw { stroke-dashoffset: 0; }
+}
+
+/* Hairline that fades out at both ends, for separating editorial blocks. */
+.rule-fade {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--border-strong) 12%, var(--border-strong) 88%, transparent);
+}
+
+/* Staggered entrance for page content. Subtle: 6px rise, 240ms. */
+.rise { animation: rise 420ms var(--ease) both; }
+.rise-1 { animation-delay: 40ms; }
+.rise-2 { animation-delay: 90ms; }
+.rise-3 { animation-delay: 140ms; }
+.rise-4 { animation-delay: 190ms; }
+@keyframes rise { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+
+/* ── App shell motion ────────────────────────────────────────
+   Every move here explains something: where a thing came from or went. */
+.dock-in { animation: dock-in 560ms var(--ease) 120ms both; }
+@keyframes dock-in { from { opacity: 0; transform: translateY(18px) scale(0.98); } to { opacity: 1; transform: none; } }
+
+.palette-scrim { animation: fade-in 160ms ease-out both; }
+@keyframes fade-in { from { opacity: 0; } }
+.palette-in { animation: palette-in 220ms var(--ease) both; }
+@keyframes palette-in { from { opacity: 0; transform: translateY(-8px) scale(0.985); } to { opacity: 1; transform: none; } }
+.drawer-in { animation: drawer-in 320ms var(--ease) both; }
+@keyframes drawer-in { from { opacity: 0; transform: translateX(24px); } to { opacity: 1; transform: none; } }
+
+/* Active tab underline grows from its centre on arrival. */
+.tab-ink { animation: tab-ink 300ms var(--ease) both; }
+@keyframes tab-ink { from { transform: scaleX(0.3); opacity: 0; } to { transform: none; opacity: 1; } }
+
+/* Moves: arrive staggered, leave by sliding right and folding shut. */
+.move-enter { animation: rise 360ms var(--ease) both; }
+.move-enter:nth-child(2) { animation-delay: 50ms; }
+.move-enter:nth-child(3) { animation-delay: 100ms; }
+.move-enter:nth-child(4) { animation-delay: 150ms; }
+.move-enter:nth-child(5) { animation-delay: 200ms; }
+.move-leave { max-height: 320px; overflow: hidden; animation: move-leave 260ms var(--ease) forwards; }
+@keyframes move-leave { to { opacity: 0; transform: translateX(28px); max-height: 0; margin-top: -6px; } }
+.move-toast { animation: rise 260ms var(--ease) both; }
+
+/* Map nodes sit in a ring so they read as stops on the river. */
+.map-node { box-shadow: 0 0 0 4px var(--surface), 0 0 0 5px var(--border); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::after { transition: none !important; animation: none !important; }
+  .map-particles { display: none; }
+}
+
+/* Scrolls, but without a visible bar (sidebar nav). */
+.no-scrollbar { scrollbar-width: none; -ms-overflow-style: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+
+/* Kartos glyphs (components/brand/glyphs.tsx): the duo layer is a soft
+   tint at rest and lime where the thing is "on". */
+.glyph-duo { fill: var(--glyph-duo, currentColor); opacity: var(--glyph-duo-o, 0.14); stroke: none; transition: opacity 160ms var(--ease), fill 160ms var(--ease); }
+[aria-current="page"], .nav-on, .glyph-on { --glyph-duo: var(--hit); --glyph-duo-o: 1; }
+
+/* Active nav item: a raised white chip on the grey rail (Shopify-admin style). */
+.nav-on { background: var(--surface); box-shadow: 0 1px 2px rgba(11, 16, 32, 0.06), 0 0 0 1px var(--border); }
+html[data-mode="dark"] .nav-on { background: var(--surface-2); box-shadow: 0 0 0 1px var(--border-strong); }
+
+/* ── Remix Lab ───────────────────────────────────────────────────
+   Motion for the remix flow: a scan line while their ad is read, a
+   shimmer while ours is painted, a circular reveal and confetti when it
+   lands. All of it switches off under prefers-reduced-motion (above). */
+@keyframes kx-scan { 0% { top: -12%; } 100% { top: 108%; } }
+@keyframes kx-shimmer { 0% { background-position: -200% 0; } 100% { background-position: 200% 0; } }
+@keyframes kx-pop { 0% { transform: scale(0.92); opacity: 0; } 60% { transform: scale(1.03); opacity: 1; } 100% { transform: scale(1); } }
+@keyframes kx-reveal { from { clip-path: circle(0% at 50% 50%); } to { clip-path: circle(80% at 50% 50%); } }
+@keyframes kx-confetti { 0% { transform: translate3d(0, 0, 0) rotate(0); opacity: 1; } 100% { transform: translate3d(var(--x), var(--y), 0) rotate(var(--r)); opacity: 0; } }
+@keyframes kx-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
+@keyframes kx-glow { 0%, 100% { box-shadow: 0 0 0 0 var(--hit-glow); } 50% { box-shadow: 0 0 0 10px transparent; } }
+@keyframes kx-spin { to { transform: rotate(360deg); } }
+@keyframes kx-dice { 0% { transform: rotate(0) scale(1); } 50% { transform: rotate(200deg) scale(1.25); } 100% { transform: rotate(360deg) scale(1); } }
+.kx-scan { position: absolute; left: 0; right: 0; height: 18%; background: linear-gradient(180deg, transparent, rgba(198, 244, 50, 0.35) 70%, var(--lime) 98%, transparent); animation: kx-scan 1.6s linear infinite; mix-blend-mode: screen; }
+.kx-shimmer { background: linear-gradient(110deg, transparent 30%, rgba(198, 244, 50, 0.18) 50%, transparent 70%); background-size: 200% 100%; animation: kx-shimmer 1.8s linear infinite; }
+.kx-pop { animation: kx-pop 420ms var(--ease) both; }
+.kx-reveal { animation: kx-reveal 900ms var(--ease) both; }
+.kx-float { animation: kx-float 3.2s ease-in-out infinite; }
+.kx-glow { animation: kx-glow 1.8s ease-out infinite; }
+.kx-dice { animation: kx-dice 520ms var(--ease); }
+.kx-confetti > i { position: absolute; left: 50%; top: 40%; width: 7px; height: 11px; border-radius: 2px; animation: kx-confetti 1.4s cubic-bezier(0.2, 0.7, 0.3, 1) forwards; }
+.kx-rise { animation: rise 360ms var(--ease) both; }
